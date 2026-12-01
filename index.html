@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Spice Route — modern desi kitchen in Shoreditch, London. Slow-cooked karahis, charcoal BBQ, dum biryani and hand-ground spices, served daily." />
+    <link rel="icon" href="data:," />
+    <title>Spice Route — Modern Desi Kitchen, London</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf5ec;
+        --bg-soft: #f3ead9;
+        --surface: #fffdf8;
+        --ink: #2b1a12;
+        --ink-soft: #5d4a3c;
+        --line: #e3d5bf;
+        --maroon: #7c2128;
+        --maroon-deep: #5c161c;
+        --saffron: #d98a1f;
+        --saffron-soft: #f6e3c2;
+        --green: #3e6b34;
+        --dark-band: #221410;
+        --dark-band-2: #2e1a12;
+        --on-dark: #f7ecda;
+        --on-dark-soft: #d9c6ab;
+        --shadow: 0 18px 40px rgba(64, 32, 10, 0.14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1a110b;
+          --bg-soft: #231710;
+          --surface: #271a11;
+          --ink: #f5ead8;
+          --ink-soft: #cdb59a;
+          --line: #42301f;
+          --maroon: #c14b52;
+          --maroon-deep: #a3353c;
+          --saffron: #eda93e;
+          --saffron-soft: #3d2c14;
+          --green: #8fbf7f;
+          --dark-band: #120b07;
+          --dark-band-2: #1d110a;
+          --on-dark: #f7ecda;
+          --on-dark-soft: #cbb493;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 16.5px;
+      }
+      img { max-width: 100%; display: block; }
+      h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; }
+      a { color: var(--maroon); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+      section { padding: 4.5rem 0; }
+      .kicker {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--maroon);
+      }
+      .kicker::before { content: ""; width: 2rem; height: 2px; background: var(--saffron); }
+      .section-head { max-width: 640px; margin-bottom: 2.5rem; }
+      .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12; margin: 0.5rem 0 0.6rem; font-weight: 700; }
+      .section-head p { color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; }
+      .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 50%;
+        background: var(--maroon); color: #fdf3e3;
+        display: grid; place-items: center;
+        font-family: "Playfair Display", serif; font-weight: 800; font-size: 1.05rem;
+        border: 2px solid var(--saffron);
+      }
+      .brand-name { font-family: "Playfair Display", serif; font-size: 1.35rem; font-weight: 700; line-height: 1; }
+      .brand-sub { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+      .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+      .nav-links a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        padding: 0.55rem 0.8rem; border-radius: 999px; display: inline-block;
+      }
+      .nav-links a:hover { background: var(--bg-soft); color: var(--maroon); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        font-weight: 800; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+        padding: 0.72rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease;
+        min-height: 2.75rem;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--maroon); color: #fdf3e3; }
+      .btn-primary:hover { background: var(--maroon-deep); }
+      .btn-gold { background: var(--saffron); color: #2b1a05; }
+      .btn-gold:hover { background: #c67c16; }
+      .btn-ghost { border-color: rgba(253, 243, 227, 0.65); color: #fdf3e3; background: rgba(20, 10, 5, 0.25); }
+      .btn-ghost:hover { background: rgba(20, 10, 5, 0.5); }
+      .nav-toggle {
+        display: none; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink);
+        width: 44px; height: 44px; border-radius: 12px; cursor: pointer; font-size: 1.15rem;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; color: #fdf6e9;
+        background: #1c0f08 url("assets/kebab-sizzler.webp") center 62% / cover no-repeat;
+        padding: 0;
+      }
+      .hero::before {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(100deg, rgba(16, 7, 3, 0.88) 30%, rgba(16, 7, 3, 0.55) 62%, rgba(16, 7, 3, 0.25) 100%);
+      }
+      .hero-inner { position: relative; padding: 5.2rem 0 4.6rem; max-width: 640px; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        background: rgba(217, 138, 31, 0.18); border: 1px solid rgba(237, 169, 62, 0.55);
+        color: #f6cf8b; font-weight: 700; font-size: 0.83rem;
+        padding: 0.4rem 0.9rem; border-radius: 999px;
+      }
+      .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); line-height: 1.04; margin: 1.1rem 0 1rem; font-weight: 800; }
+      .hero h1 em { color: var(--saffron); font-style: italic; }
+      .hero p { font-size: 1.13rem; color: #efe0c8; margin: 0 0 1.8rem; max-width: 34rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 1.4rem 2.2rem; margin-top: 2.6rem; }
+      .hero-meta div { font-size: 0.9rem; color: #d9c6ab; }
+      .hero-meta strong { display: block; font-family: "Playfair Display", serif; font-size: 1.45rem; color: #fdf6e9; line-height: 1.1; }
+      .stars { color: var(--saffron); letter-spacing: 0.12em; font-size: 0.95rem; }
+
+      /* ---------- Strip ---------- */
+      .strip { background: var(--maroon); color: #fbeedd; padding: 0; }
+      .strip-inner { display: flex; flex-wrap: wrap; }
+      .strip-item {
+        flex: 1 1 200px; display: flex; gap: 0.8rem; align-items: center;
+        padding: 1.1rem 1.2rem; border-right: 1px solid rgba(251, 238, 221, 0.18);
+        font-size: 0.92rem; font-weight: 600;
+      }
+      .strip-item:last-child { border-right: none; }
+      .strip-item svg { flex: none; }
+
+      /* ---------- About ---------- */
+      .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+      .about-photo { position: relative; }
+      .about-photo img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4 / 4.6; object-fit: cover; width: 100%; }
+      .about-photo figcaption {
+        position: absolute; left: 1rem; bottom: 1rem; right: 1rem;
+        background: rgba(24, 12, 6, 0.82); color: #f7ecda; border-radius: 12px;
+        padding: 0.8rem 1rem; font-size: 0.9rem; backdrop-filter: blur(4px);
+      }
+      .about-photo figcaption strong { font-family: "Playfair Display", serif; font-size: 1.05rem; display: block; }
+      .about-copy h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0.5rem 0 1rem; }
+      .about-copy p { color: var(--ink-soft); }
+      .about-points { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+      .about-points li { display: flex; gap: 0.8rem; align-items: flex-start; }
+      .about-points .tick {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--saffron-soft); color: var(--maroon);
+        display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; margin-top: 0.15rem;
+      }
+      .about-points strong { display: block; }
+      .about-points span { color: var(--ink-soft); font-size: 0.95rem; }
+
+      /* ---------- Specials ---------- */
+      .specials { background: var(--bg-soft); }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+      .dish-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; box-shadow: 0 8px 24px rgba(64, 32, 10, 0.07);
+        display: flex; flex-direction: column;
+      }
+      .dish-card img { aspect-ratio: 16 / 10.5; object-fit: cover; width: 100%; }
+      .dish-body { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+      .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+      .dish-top h3 { margin: 0; font-size: 1.3rem; }
+      .price { font-family: "Playfair Display", serif; font-weight: 800; font-size: 1.3rem; color: var(--maroon); white-space: nowrap; }
+      .dish-body p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
+      .tag {
+        align-self: flex-start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+        background: var(--saffron-soft); color: var(--maroon); border-radius: 999px; padding: 0.28rem 0.7rem;
+      }
+
+      /* ---------- Menu ---------- */
+      .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 2.2rem; }
+      .menu-tab {
+        font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 0.55rem 1.25rem; min-height: 2.75rem;
+      }
+      .menu-tab[aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: #fdf3e3; }
+      .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 3rem; }
+      .menu-item { padding: 1rem 0.2rem; border-bottom: 1px dashed var(--line); }
+      .menu-item-head { display: flex; align-items: baseline; gap: 0.7rem; }
+      .menu-item h3 { margin: 0; font-size: 1.13rem; font-weight: 600; }
+      .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+      .menu-item .price { font-size: 1.12rem; }
+      .menu-item p { margin: 0.25rem 0 0; color: var(--ink-soft); font-size: 0.93rem; max-width: 30rem; }
+      .flags { display: inline-flex; gap: 0.35rem; margin-left: 0.4rem; vertical-align: middle; }
+      .flag { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.14rem 0.45rem; border-radius: 5px; text-transform: uppercase; }
+      .flag-spicy { background: #fbe3d3; color: #9c3d0e; }
+      .flag-veg { background: #e2efdb; color: #35602a; }
+      .flag-sig { background: var(--saffron-soft); color: var(--maroon); }
+      @media (prefers-color-scheme: dark) {
+        .flag-spicy { background: #46220f; color: #f0a56e; }
+        .flag-veg { background: #22381c; color: #a5d493; }
+      }
+      .menu-note { margin-top: 1.8rem; color: var(--ink-soft); font-size: 0.92rem; }
+
+      /* ---------- Gallery ---------- */
+      .gallery { background: var(--dark-band); color: var(--on-dark); }
+      .gallery .kicker { color: var(--saffron); }
+      .gallery .section-head p { color: var(--on-dark-soft); }
+      .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .gallery-grid figure { margin: 0; border-radius: 14px; overflow: hidden; position: relative; }
+      .gallery-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; transition: transform 0.4s ease; }
+      .gallery-grid figure:hover img { transform: scale(1.05); }
+      .gallery-grid figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.9rem 0.7rem;
+        background: linear-gradient(transparent, rgba(12, 5, 2, 0.85)); color: #fdf3e3;
+        font-size: 0.88rem; font-weight: 700;
+      }
+      .gallery-grid .wide { grid-column: span 2; }
+      .gallery-grid .wide img { aspect-ratio: 2 / 1; }
+
+      /* ---------- Testimonials ---------- */
+      .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+      blockquote.testi {
+        margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.6rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+      }
+      blockquote.testi p { margin: 0; font-size: 1.02rem; }
+      .testi-who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
+      .avatar {
+        width: 44px; height: 44px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+        background: var(--maroon); color: #fdf3e3;
+      }
+      .testi-who strong { display: block; line-height: 1.25; }
+      .testi-who span { color: var(--ink-soft); font-size: 0.85rem; }
+
+      /* ---------- Visit / reservation ---------- */
+      .visit { background: var(--bg-soft); }
+      .visit-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: start; }
+      .hours-card, .form-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.8rem; box-shadow: 0 8px 24px rgba(64, 32, 10, 0.06);
+      }
+      .hours-card h3, .form-card h3 { margin: 0 0 1rem; font-size: 1.45rem; }
+      .hours-list { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+      .hours-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--line); font-size: 0.97rem; }
+      .hours-list li:last-child { border-bottom: none; }
+      .hours-list .today { font-weight: 800; color: var(--maroon); }
+      .contact-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; font-size: 0.97rem; }
+      .contact-lines a { font-weight: 700; text-decoration: none; }
+      .contact-lines a:hover { text-decoration: underline; }
+      form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .field { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+      .field label { font-weight: 700; font-size: 0.9rem; }
+      .field input, .field select, .field textarea {
+        font: inherit; font-size: 0.98rem; color: var(--ink);
+        background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 0.65rem 0.85rem; width: 100%;
+      }
+      .field textarea { min-height: 5.2rem; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--saffron); outline-offset: 1px; border-color: var(--saffron); }
+      .form-card .btn { width: 100%; }
+      .thankyou {
+        display: none; text-align: center; padding: 2rem 1rem;
+      }
+      .thankyou.show { display: block; }
+      .thankyou .badge {
+        width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem;
+        background: var(--saffron-soft); color: var(--green); display: grid; place-items: center;
+      }
+      .thankyou h3 { margin-bottom: 0.4rem; }
+      .thankyou p { color: var(--ink-soft); margin: 0.3rem 0; }
+      .thankyou .summary { font-weight: 700; color: var(--ink); }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--dark-band); color: var(--on-dark-soft); padding: 3.5rem 0 0; }
+      .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; }
+      footer h4 { font-family: "Playfair Display", serif; color: var(--on-dark); margin: 0 0 0.9rem; font-size: 1.15rem; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.95rem; }
+      footer a { color: var(--on-dark-soft); text-decoration: none; }
+      footer a:hover { color: var(--saffron); }
+      .footer-brand p { max-width: 22rem; font-size: 0.95rem; }
+      .credit {
+        border-top: 1px solid rgba(247, 236, 218, 0.14); padding: 1.2rem 0 1.4rem;
+        display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; font-size: 0.88rem;
+      }
+      .credit strong { color: var(--on-dark); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .cards, .quotes { grid-template-columns: 1fr; }
+        .about-grid, .visit-grid { grid-template-columns: 1fr; }
+        .menu-grid { grid-template-columns: 1fr; }
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+        section { padding: 3.4rem 0; }
+      }
+      @media (max-width: 760px) {
+        .nav-links {
+          display: none; position: absolute; top: 100%; left: 0; right: 0;
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          flex-direction: column; align-items: stretch; padding: 0.8rem 1.25rem 1.1rem; gap: 0.2rem;
+        }
+        .nav-links.open { display: flex; }
+        .nav-links a { padding: 0.7rem 0.6rem; }
+        .nav .btn-primary { display: none; }
+        .nav-toggle { display: grid; place-items: center; }
+        header .wrap { position: relative; }
+        form .row { grid-template-columns: 1fr; }
+        .hero-inner { padding: 3.6rem 0 3.4rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .gallery-grid img { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav class="nav" aria-label="Main">
+          <a class="brand" href="#top">
+            <span class="brand-mark">SR</span>
+            <span>
+              <span class="brand-name">Spice Route</span><br />
+              <span class="brand-sub">Modern Desi Kitchen</span>
+            </span>
+          </a>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#specials">Specials</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#visit">Visit Us</a></li>
+          </ul>
+          <a class="btn btn-primary" href="#reserve">Reserve a Table</a>
+          <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-inner">
+            <span class="hero-badge">★ Rated 4.9 · 2,300+ happy guests</span>
+            <h1>Karachi&rsquo;s fire, <em>London&rsquo;s table.</em></h1>
+            <p>Slow-cooked karahis, charcoal-kissed kebabs and dum biryani layered the way it has been done for generations — with spices ground fresh in-house, every single morning.</p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#reserve">Reserve a Table</a>
+              <a class="btn btn-ghost" href="#menu">Explore the Menu</a>
+            </div>
+            <div class="hero-meta">
+              <div><strong>100%</strong> Halal, always</div>
+              <div><strong>45+</strong> Dishes on the menu</div>
+              <div><strong>Since 2012</strong> Shoreditch, London</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRIP -->
+      <div class="strip">
+        <div class="wrap strip-inner">
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eda93e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Open today until 11:00 PM
+          </div>
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eda93e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            128 Brick Lane, Shoreditch
+          </div>
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eda93e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <a href="tel:+442079460821" style="color:inherit">020 7946 0821</a>
+          </div>
+          <div class="strip-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eda93e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Family platters &amp; group bookings welcome
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="wrap about-grid">
+          <figure class="about-photo" style="margin:0">
+            <img src="assets/interior.jpg" alt="Inside Spice Route — patterned walls, brass lanterns and guests dining at wooden tables" />
+            <figcaption>
+              <strong>The dining room</strong>
+              Truck-art colour, brass lanterns and the smell of the tandoor — Shoreditch by way of Burns Road.
+            </figcaption>
+          </figure>
+          <div class="about-copy">
+            <span class="kicker">Our Story</span>
+            <h2>A family kitchen that crossed an ocean</h2>
+            <p>Spice Route began as a six-table eatery run by the Qureshi family, who arrived in London from Karachi with two suitcases and a notebook of recipes written by their grandmother. Fourteen years on, the notebook is still on the pass — a little more worn, a lot more loved.</p>
+            <p>Everything is cooked to order over real charcoal and in hand-hammered karahis. No shortcuts, no frozen bases — just patience, smoke and spice.</p>
+            <ul class="about-points">
+              <li>
+                <span class="tick">✓</span>
+                <div><strong>Spices ground daily</strong><span>Our garam masala is pounded fresh each morning — never bought pre-mixed.</span></div>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <div><strong>Charcoal grill &amp; clay tandoor</strong><span>Kebabs and naan cooked the traditional way, over open flame.</span></div>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <div><strong>100% halal, locally sourced</strong><span>Meat from certified London butchers, vegetables from Spitalfields Market.</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPECIALS -->
+      <section class="specials" id="specials">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Chef&rsquo;s Specials</span>
+            <h2>The dishes people cross the city for</h2>
+            <p>Three signatures from Head Chef Imran Qureshi — the plates that built our name.</p>
+          </div>
+          <div class="cards">
+            <article class="dish-card">
+              <img src="assets/hero-biryani.webp" alt="Chicken dum biryani served on a silver platter with raita and gulab jamun" />
+              <div class="dish-body">
+                <span class="tag">Most Ordered</span>
+                <div class="dish-top"><h3>Hyderabadi Dum Biryani</h3><span class="price">$16.95</span></div>
+                <p>Aged basmati layered with marinated chicken, saffron and crispy onions, sealed with dough and slow-steamed. Served with mirchi ka salan and raita.</p>
+              </div>
+            </article>
+            <article class="dish-card">
+              <img src="assets/karahi.jpg" alt="Steaming chicken karahi in a blackened wok with green chillies and ginger" />
+              <div class="dish-body">
+                <span class="tag">Chef&rsquo;s Signature</span>
+                <div class="dish-top"><h3>Peshawari Chicken Karahi</h3><span class="price">$18.50</span></div>
+                <p>Wok-tossed on a fierce flame with tomatoes, green chillies, ginger and black pepper. No onion, no shortcuts — just the way Peshawar does it.</p>
+              </div>
+            </article>
+            <article class="dish-card">
+              <img src="assets/butter-chicken.jpg" alt="Butter chicken in a creamy tomato sauce with fresh naan" />
+              <div class="dish-body">
+                <span class="tag">Guest Favourite</span>
+                <div class="dish-top"><h3>Old Delhi Butter Chicken</h3><span class="price">$15.95</span></div>
+                <p>Tandoor-roasted chicken folded into a silky tomato and white-butter makhani, finished with cream and kasuri methi. Made for tearing naan.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">The Menu</span>
+            <h2>Eat your way down the old spice route</h2>
+            <p>From Burns Road to Brick Lane — pick a course to explore. Everything is made fresh to order.</p>
+          </div>
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+            <button class="menu-tab" role="tab" aria-selected="true" data-tab="starters">Starters</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-tab="mains">Mains</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-tab="bbq">BBQ &amp; Grill</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-tab="desserts">Desserts</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-tab="drinks">Drinks</button>
+          </div>
+
+          <div class="menu-panel" data-panel="starters">
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Crispy Punjabi Samosa (2 pc)</h3><span class="dots"></span><span class="price">$6.50</span></div>
+                <p>Flaky pastry, spiced potato and peas, tamarind and mint chutneys.<span class="flags"><span class="flag flag-veg">Veg</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Chicken 65</h3><span class="dots"></span><span class="price">$8.95</span></div>
+                <p>Fiery South-Indian fried chicken, curry leaves, red chillies and a squeeze of lime.<span class="flags"><span class="flag flag-spicy">Spicy</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Dahi Ke Kebab</h3><span class="dots"></span><span class="price">$7.95</span></div>
+                <p>Crisp golden patties of hung yoghurt, roasted spices and coriander — a Lucknow classic.<span class="flags"><span class="flag flag-veg">Veg</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Lahori Fish Fry</h3><span class="dots"></span><span class="price">$9.50</span></div>
+                <p>Ajwain and gram-flour battered fish, fried crisp, served with green chutney.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Masala Papad Basket</h3><span class="dots"></span><span class="price">$4.95</span></div>
+                <p>Roasted papads topped with onion, tomato, chaat masala and sev.<span class="flags"><span class="flag flag-veg">Veg</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Seekh Kebab Rolls</h3><span class="dots"></span><span class="price">$9.95</span></div>
+                <p>Charcoal lamb kebab wrapped in a flaky paratha with onions and mint sauce.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-panel" data-panel="mains" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Hyderabadi Dum Biryani</h3><span class="dots"></span><span class="price">$16.95</span></div>
+                <p>Chicken or lamb, sealed and slow-steamed with saffron basmati, salan and raita.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Peshawari Chicken Karahi</h3><span class="dots"></span><span class="price">$18.50</span></div>
+                <p>Tomato, green chilli, ginger and black pepper — wok-fired to order.<span class="flags"><span class="flag flag-spicy">Spicy</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Old Delhi Butter Chicken</h3><span class="dots"></span><span class="price">$15.95</span></div>
+                <p>Silky tomato makhani, white butter, cream and kasuri methi.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Nihari-e-Khaas</h3><span class="dots"></span><span class="price">$17.95</span></div>
+                <p>Beef shank simmered overnight in browned onions and warm spices, ginger and lemon on top.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Palak Paneer</h3><span class="dots"></span><span class="price">$13.50</span></div>
+                <p>Hand-pressed paneer in a garlicky spinach gravy, finished with cream.<span class="flags"><span class="flag flag-veg">Veg</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Daal-e-Spice Route</h3><span class="dots"></span><span class="price">$11.95</span></div>
+                <p>Black lentils simmered 18 hours with tomato and butter — our quiet masterpiece.<span class="flags"><span class="flag flag-veg">Veg</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Haleem (weekends)</h3><span class="dots"></span><span class="price">$13.95</span></div>
+                <p>Wheat, barley, lentils and beef pounded slow, crowned with fried onions and chillies.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Breads &amp; Rice</h3><span class="dots"></span><span class="price">from $3.50</span></div>
+                <p>Butter naan, garlic naan, tandoori roti, lachha paratha and steamed basmati.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-panel" data-panel="bbq" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Spice Route Mixed Grill</h3><span class="dots"></span><span class="price">$24.95</span></div>
+                <p>The full works for two: seekh kebabs, tikka, wings and chops off the charcoal, sizzling on onions.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Lamb Seekh Kebab (4 pc)</h3><span class="dots"></span><span class="price">$13.95</span></div>
+                <p>Hand-minced lamb, green chilli and fresh coriander, straight off the skewer.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Chicken Tikka — Burns Road Style</h3><span class="dots"></span><span class="price">$12.95</span></div>
+                <p>Overnight-marinated thigh, smoked over coals, served with imli chutney.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Lamb Chops Adraki</h3><span class="dots"></span><span class="price">$16.95</span></div>
+                <p>Ginger and raw-papaya marinade, charred edges, juicy centre.<span class="flags"><span class="flag flag-spicy">Spicy</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Malai Boti</h3><span class="dots"></span><span class="price">$13.50</span></div>
+                <p>Cream-cheese and cardamom chicken cubes — melt-in-the-mouth mild.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Paneer Tikka Angara</h3><span class="dots"></span><span class="price">$12.50</span></div>
+                <p>Smoked paneer, peppers and onions in a fiery angara masala.<span class="flags"><span class="flag flag-veg">Veg</span><span class="flag flag-spicy">Spicy</span></span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-panel" data-panel="desserts" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Gulab Jamun (4 pc)</h3><span class="dots"></span><span class="price">$6.95</span></div>
+                <p>Warm khoya dumplings in rose and cardamom syrup, slivered almonds on top.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Shahi Tukray</h3><span class="dots"></span><span class="price">$7.50</span></div>
+                <p>Hyderabad&rsquo;s bread pudding — saffron rabri, pistachio and silver leaf.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Kulfa Falooda</h3><span class="dots"></span><span class="price">$8.95</span></div>
+                <p>Dense matka kulfa over rose falooda noodles, basil seeds and crushed pistachio.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Gajar Ka Halwa</h3><span class="dots"></span><span class="price">$6.50</span></div>
+                <p>Slow-cooked carrot halwa with khoya and nuts, served warm with a scoop of kulfa.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Kheer-e-Khaas</h3><span class="dots"></span><span class="price">$5.95</span></div>
+                <p>Chilled rice pudding in a clay bowl, cardamom and toasted almonds.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-panel" data-panel="drinks" hidden>
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Mango Lassi</h3><span class="dots"></span><span class="price">$5.50</span></div>
+                <p>Alphonso mangoes churned with creamy yoghurt and a whisper of cardamom.<span class="flags"><span class="flag flag-sig">Signature</span></span></p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Sweet &amp; Salted Lassi</h3><span class="dots"></span><span class="price">$4.95</span></div>
+                <p>The Punjabi classic, frothed tall — sweet, or salted with roasted cumin.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Mint Margarita (0%)</h3><span class="dots"></span><span class="price">$5.95</span></div>
+                <p>Karachi&rsquo;s favourite cooler — mint, lemon and soda over crushed ice.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Kashmiri Chai</h3><span class="dots"></span><span class="price">$4.50</span></div>
+                <p>Pink tea with crushed pistachio and almonds — brewed the slow way.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Doodh Patti</h3><span class="dots"></span><span class="price">$3.95</span></div>
+                <p>Strong milky chai, simmered — never steeped — just like a Karachi dhaba.</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-head"><h3>Fresh Lime &amp; Soda</h3><span class="dots"></span><span class="price">$3.50</span></div>
+                <p>Sweet, salted or masala — the great palate cleanser.</p>
+              </div>
+            </div>
+          </div>
+          <p class="menu-note">Please tell us about any allergies — most dishes can be made mild, and our full allergen list is available at the counter. A discretionary 10% service charge goes entirely to the team.</p>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="gallery" id="gallery">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Gallery</span>
+            <h2>From the pass, straight to your table</h2>
+            <p>A look at what leaves our kitchen on a busy Friday night.</p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="wide">
+              <img src="assets/karahi.jpg" alt="Chicken karahi steaming in a blackened wok" loading="lazy" />
+              <figcaption>Karahi, straight off the flame</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/samosa.webp" alt="Golden samosas around a bowl of mint chutney" loading="lazy" />
+              <figcaption>Samosas, fried to order</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/kebab.webp" alt="Seekh kebabs on a sizzler board with onions, lime and salad" loading="lazy" />
+              <figcaption>Seekh kebabs off the coals</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/hero-biryani.webp" alt="Dum biryani platter with raita and accompaniments" loading="lazy" />
+              <figcaption>Dum biryani, unsealed at the table</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/lassi.webp" alt="Glasses of mango lassi topped with mango and mint" loading="lazy" />
+              <figcaption>Mango lassi, churned fresh</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/gulab-jamun.webp" alt="Gulab jamun in syrup with slivered almonds" loading="lazy" />
+              <figcaption>Gulab jamun, warm from the syrup</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/biryani-board.webp" alt="Biryani served on a wooden board with raita and salan" loading="lazy" />
+              <figcaption>Friday lunch at Spice Route</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="reviews">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Guest Book</span>
+            <h2>What London is saying</h2>
+            <p><span class="stars" aria-hidden="true">★★★★★</span> 4.9 average from 2,300+ reviews</p>
+          </div>
+          <div class="quotes">
+            <blockquote class="testi">
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <p>&ldquo;The karahi tastes like the ones on Burns Road — I actually called my mother from the table. This is the desi food London was missing.&rdquo;</p>
+              <div class="testi-who">
+                <span class="avatar">AK</span>
+                <div><strong>Ahmed Khan</strong><span>Food blogger, East London Eats</span></div>
+              </div>
+            </blockquote>
+            <blockquote class="testi">
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <p>&ldquo;Booked for my parents&rsquo; anniversary and the team treated us like family. The dum biryani being unsealed at the table is pure theatre — and it tastes even better.&rdquo;</p>
+              <div class="testi-who">
+                <span class="avatar">SM</span>
+                <div><strong>Sarah Mitchell</strong><span>Regular since 2016</span></div>
+              </div>
+            </blockquote>
+            <blockquote class="testi">
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <p>&ldquo;As a chef myself, I don&rsquo;t say this lightly: their nihari is the best I&rsquo;ve had outside Pakistan. Slow food, done properly.&rdquo;</p>
+              <div class="testi-who">
+                <span class="avatar">DR</span>
+                <div><strong>Daniel Reyes</strong><span>Chef &amp; weekend regular</span></div>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT + RESERVE -->
+      <section class="visit" id="visit">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Visit Us</span>
+            <h2>Find us on Brick Lane</h2>
+            <p>Walk-ins are always welcome, but weekends fill fast — booking ahead is the smart move.</p>
+          </div>
+          <div class="visit-grid">
+            <div class="hours-card">
+              <h3>Opening hours</h3>
+              <ul class="hours-list" id="hoursList">
+                <li data-day="1"><span>Monday</span><span>12:00 PM – 11:00 PM</span></li>
+                <li data-day="2"><span>Tuesday</span><span>12:00 PM – 11:00 PM</span></li>
+                <li data-day="3"><span>Wednesday</span><span>12:00 PM – 11:00 PM</span></li>
+                <li data-day="4"><span>Thursday</span><span>12:00 PM – 11:00 PM</span></li>
+                <li data-day="5"><span>Friday</span><span>12:00 PM – 12:00 AM</span></li>
+                <li data-day="6"><span>Saturday</span><span>12:00 PM – 12:00 AM</span></li>
+                <li data-day="0"><span>Sunday</span><span>1:00 PM – 10:30 PM</span></li>
+              </ul>
+              <ul class="contact-lines">
+                <li>📍 128 Brick Lane, Shoreditch, London E1 6RL</li>
+                <li>📞 <a href="tel:+442079460821">020 7946 0821</a></li>
+                <li>✉️ <a href="mailto:hello@spiceroute.london">hello@spiceroute.london</a></li>
+                <li>🚇 Nearest station: Liverpool Street (7 min walk)</li>
+              </ul>
+            </div>
+
+            <div class="form-card" id="reserve">
+              <form id="reserveForm" novalidate>
+                <h3>Reserve a table</h3>
+                <div class="row">
+                  <div class="field">
+                    <label for="fName">Your name</label>
+                    <input id="fName" name="name" type="text" placeholder="e.g. Ayesha Rahman" required />
+                  </div>
+                  <div class="field">
+                    <label for="fPhone">Phone number</label>
+                    <input id="fPhone" name="phone" type="tel" placeholder="e.g. 07123 456789" required />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="fDate">Date</label>
+                    <input id="fDate" name="date" type="date" required />
+                  </div>
+                  <div class="field">
+                    <label for="fTime">Time</label>
+                    <select id="fTime" name="time" required>
+                      <option value="">Select a time</option>
+                      <option>12:30 PM</option><option>1:30 PM</option><option>3:00 PM</option>
+                      <option>5:30 PM</option><option>6:30 PM</option><option>7:30 PM</option>
+                      <option>8:30 PM</option><option>9:30 PM</option><option>10:30 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="fGuests">Guests</label>
+                    <select id="fGuests" name="guests" required>
+                      <option value="">How many?</option>
+                      <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+                      <option>4 guests</option><option>5 guests</option><option>6 guests</option>
+                      <option>7+ (group booking)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="fOccasion">Occasion <span style="color:var(--ink-soft); font-weight:500">(optional)</span></label>
+                    <select id="fOccasion" name="occasion">
+                      <option value="">Just dinner</option>
+                      <option>Birthday</option><option>Anniversary</option>
+                      <option>Family gathering</option><option>Business meal</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="fNotes">Anything we should know? <span style="color:var(--ink-soft); font-weight:500">(optional)</span></label>
+                  <textarea id="fNotes" name="notes" placeholder="Allergies, high chair, a quiet corner…"></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Confirm Reservation</button>
+              </form>
+              <div class="thankyou" id="thankyou" role="status">
+                <div class="badge">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h3>Thank you — table requested!</h3>
+                <p class="summary" id="thankSummary"></p>
+                <p>We&rsquo;ll call you shortly to confirm your booking. We can&rsquo;t wait to feed you.</p>
+                <p style="margin-top:1.2rem"><button class="btn btn-gold" id="bookAnother" type="button">Make another reservation</button></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h4>Spice Route</h4>
+            <p>A modern desi kitchen on Brick Lane — Karachi&rsquo;s recipes, London&rsquo;s energy, and a tandoor that has not gone cold since 2012.</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#about">Our Story</a></li>
+              <li><a href="#specials">Chef&rsquo;s Specials</a></li>
+              <li><a href="#menu">Full Menu</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#reserve">Reserve a Table</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Good to know</h4>
+            <ul>
+              <li>100% halal kitchen</li>
+              <li>Vegetarian &amp; vegan options</li>
+              <li>Family platters for 4–6</li>
+              <li>Private hire for up to 40 guests</li>
+              <li>Takeaway &amp; local delivery</li>
+            </ul>
+          </div>
+        </div>
+        <div class="credit">
+          <span>© <span id="year">2026</span> Spice Route Restaurant. All rights reserved.</span>
+          <span><strong>Sample website built by Muhammad Umair Uddin</strong> — Full Stack Developer</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile nav
+      var toggle = document.getElementById('navToggle');
+      var links = document.getElementById('navLinks');
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.textContent = open ? '✕' : '☰';
+      });
+      links.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = '☰';
+        }
+      });
+
+      // Menu tabs
+      var tabs = document.querySelectorAll('.menu-tab');
+      var panels = document.querySelectorAll('.menu-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-panel') !== tab.getAttribute('data-tab');
+          });
+        });
+      });
+
+      // Highlight today's opening hours
+      var today = new Date().getDay();
+      document.querySelectorAll('#hoursList li').forEach(function (li) {
+        if (parseInt(li.getAttribute('data-day'), 10) === today) {
+          li.classList.add('today');
+          li.querySelector('span').textContent += ' · today';
+        }
+      });
+
+      // Reservation form: front-end only, shows a thank-you with the booking summary
+      var form = document.getElementById('reserveForm');
+      var thankyou = document.getElementById('thankyou');
+      var dateInput = document.getElementById('fDate');
+      dateInput.min = new Date().toISOString().split('T')[0];
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var name = document.getElementById('fName').value.trim();
+        var dateVal = dateInput.value;
+        var niceDate = dateVal ? new Date(dateVal + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        var time = document.getElementById('fTime').value;
+        var guests = document.getElementById('fGuests').value;
+        document.getElementById('thankSummary').textContent =
+          'Table for ' + guests.replace(' guests', '').replace(' guest', '') + ' · ' + niceDate + ' at ' + time + (name ? ' · ' + name : '');
+        form.style.display = 'none';
+        thankyou.classList.add('show');
+        thankyou.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      document.getElementById('bookAnother').addEventListener('click', function () {
+        form.reset();
+        thankyou.classList.remove('show');
+        form.style.display = '';
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
